@@ -1,0 +1,29 @@
+:root{--bg:#0b0f14;--panel:#10161d;--muted:#8fa1b3;--fg:#e6edf3;--accent:#2bb673;--danger:#ff5a5f;--warn:#ffae42;--border:#253041}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial;letter-spacing:.2px;background:var(--bg);color:var(--fg)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#0b1220;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.brand{font-weight:700}
+.nav a{color:var(--muted);text-decoration:none;margin:0 8px;padding:6px 8px;border-radius:6px}
+.nav a:hover{background:#0e1726;color:var(--fg)}
+.container{padding:16px;max-width:1200px;margin:0 auto}
+.grid{display:grid;gap:12px}
+.grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px}
+.panel h3{margin:0 0 8px 0;font-size:14px;color:var(--muted)}
+.kpi{display:flex;align-items:center;justify-content:space-between;font-size:24px}
+.status.ok{color:var(--accent)}.status.warn{color:var(--warn)}.status.bad{color:var(--danger)}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border-bottom:1px solid var(--border);padding:8px 6px;font-size:13px;color:var(--fg)}
+.btn{background:#1d2635;border:1px solid var(--border);color:var(--fg);padding:8px 10px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--accent);border:none;color:#041610}
+.btn.danger{background:var(--danger);border:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.input,select,textarea{background:#0f1520;border:1px solid var(--border);color:var(--fg);padding:8px;border-radius:8px}
+.row{display:flex;gap:12px;align-items:center}
+.list{display:flex;flex-direction:column;gap:8px}
+.badge{display:inline-block;padding:2px 6px;border-radius:6px;background:#172030;color:var(--muted);font-size:12px}
+.loading{opacity:.6}
+.error{color:var(--danger)}
+.code{white-space:pre-wrap;background:#0d1320;border:1px solid var(--border);border-radius:8px;padding:10px;overflow:auto}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs .tab{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:#0f1520;cursor:pointer;color:var(--muted)}
+.tabs .tab.active{background:#172030;color:var(--fg)}

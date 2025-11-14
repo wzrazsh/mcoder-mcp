@@ -1,0 +1,11 @@
+__pycache__/
+.history/
+.trae/
+.vercel/
+.vscode/
+ci/
+tests/
+todolist/
+vendor/
+venv/
+.vercelignore

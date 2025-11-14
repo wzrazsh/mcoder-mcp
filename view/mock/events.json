@@ -1,0 +1,1 @@
+{"items":[{"time":"2025-11-13T02:00:00Z","type":"tool","resource":"list_files","summary":"列出 src 下文件"},{"time":"2025-11-13T02:05:00Z","type":"lock","resource":"/docs/spec.md","summary":"获取软锁"},{"time":"2025-11-13T02:06:00Z","type":"snapshot","resource":"/docs/spec.md","summary":"快照片段写入"}]}

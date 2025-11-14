@@ -1,0 +1,116 @@
+import argparse
+import json
+import sqlite3
+from datetime import datetime
+from pathlib import Path
+
+
+def parse_ts(value: str):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def _load_events(db_path: Path, event_id: str | None) -> list[dict]:
+    events: list[dict] = []
+    if not db_path.exists():
+        return events
+    conn = sqlite3.connect(str(db_path))
+    try:
+        if event_id:
+            cur = conn.execute(
+                "SELECT event_id, event_type, timestamp, payload_json, channel, sequence FROM events WHERE event_id=? ORDER BY sequence ASC",
+                (event_id,),
+            )
+        else:
+            cur = conn.execute(
+                "SELECT event_id, event_type, timestamp, payload_json, channel, sequence FROM events ORDER BY sequence ASC"
+            )
+        rows = cur.fetchall()
+    finally:
+        conn.close()
+    for eid, event_type, timestamp, payload_json, channel, sequence in rows:
+        payload = {}
+        if payload_json:
+            try:
+                payload = json.loads(payload_json)
+            except json.JSONDecodeError:
+                payload = {}
+        events.append(
+            {
+                "event_id": eid,
+                "event_type": event_type,
+                "timestamp": timestamp,
+                "payload": payload,
+                "channel": channel,
+                "sequence": sequence or 0,
+            }
+        )
+    return events
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db", default="state/context_store.db")
+    ap.add_argument("--event-id", default=None)
+    ap.add_argument("--min-heartbeats", type=int, default=3)
+    ap.add_argument("--max-gap", type=int, default=60)
+    ap.add_argument("--require-failed", type=int, default=1)
+    ap.add_argument("--allow-missing", type=int, default=0)
+    ap.add_argument("--since-start", type=int, default=1)
+    args = ap.parse_args()
+
+    db_path = Path(args.db)
+    events = _load_events(db_path, args.event_id)
+
+    target_id = args.event_id
+    if not target_id:
+        for e in reversed(events):
+            if e.get("event_type") == "task_started" and e.get("channel") == "codex":
+                target_id = e.get("event_id")
+                break
+
+    filtered = [e for e in events if e.get("event_id") == target_id and e.get("channel") == "codex"]
+    start_ts = None
+    if args.since_start:
+        for e in filtered:
+            if e.get("event_type") == "task_started" and e.get("timestamp"):
+                start_ts = parse_ts(e.get("timestamp"))
+    heartbeats = [e for e in filtered if e.get("event_type") in ("heartbeat", "task_progress")]
+    failed = [e for e in filtered if e.get("event_type") == "task_failed"]
+
+    hb_ok = len(heartbeats) >= args.min_heartbeats
+    gap_ok = True
+    hb_times = [parse_ts(e.get("timestamp")) for e in heartbeats if e.get("timestamp")]
+    if start_ts:
+        hb_times = [t for t in hb_times if t >= start_ts]
+    hb_times.sort()
+    for i in range(1, len(hb_times)):
+        if (hb_times[i] - hb_times[i - 1]).total_seconds() > args.max_gap:
+            gap_ok = False
+            break
+
+    fail_ok = (len(failed) > 0) if args.require_failed else True
+    payload_ok = True
+    if failed:
+        pe = failed[-1].get("payload", {})
+        payload_ok = bool(pe.get("error")) and bool(pe.get("repro_steps"))
+
+    ok = hb_ok and gap_ok and fail_ok and payload_ok
+    report = {
+        "db": str(db_path),
+        "event_id": target_id,
+        "heartbeats": len(heartbeats),
+        "hb_ok": hb_ok,
+        "gap_ok": gap_ok,
+        "failed": len(failed),
+        "fail_ok": fail_ok,
+        "payload_ok": payload_ok,
+        "ok": ok,
+    }
+    print(json.dumps(report, ensure_ascii=False))
+    if ok or args.allow_missing:
+        exit(0)
+    exit(1)
+
+
+if __name__ == "__main__":
+    main()

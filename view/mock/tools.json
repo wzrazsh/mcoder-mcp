@@ -1,0 +1,7 @@
+{"tools":[
+{"name":"list_files","category":"文件","params":[{"name":"path_prefix","type":"text","placeholder":"src/"}]},
+{"name":"read_context","category":"文件","params":[{"name":"path","type":"text","placeholder":"README.md"}]},
+{"name":"request_review","category":"协作","params":[{"name":"subject","type":"text","placeholder":"功能评审"},{"name":"reason","type":"text","placeholder":"变更较大"}]},
+{"name":"publish_decision","category":"协作","params":[{"name":"decision","type":"select","options":["approve","reject"]},{"name":"notes","type":"text"}]},
+{"name":"lock_resource","category":"软锁","params":[{"name":"resource","type":"text","placeholder":"/path/to/file"},{"name":"ttl","type":"text","placeholder":"600"}]}
+]}

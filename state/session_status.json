@@ -1,0 +1,87 @@
+[
+  {
+    "session_id": "sess-1",
+    "peer_id": "dev-test",
+    "event_id": "M3-20251114-0001",
+    "role": "developer",
+    "agent": "cli",
+    "ip": "127.0.0.1",
+    "status": "in_progress",
+    "round": 2,
+    "phase": "analysis",
+    "info": "boot",
+    "capabilities": [
+      "write",
+      "read"
+    ],
+    "updated_at": "2025-11-14T15:16:27.706435Z"
+  },
+  {
+    "session_id": "af1cd5952f79485f88d649ac060591e5",
+    "peer_id": "codex-cli",
+    "event_id": "shared-20251114-0018",
+    "role": "developer",
+    "agent": "codex-cli",
+    "ip": "127.0.0.1",
+    "status": "registered",
+    "round": 0,
+    "phase": null,
+    "info": null,
+    "capabilities": {
+      "tools": [
+        "register_peer",
+        "publish_status",
+        "tasks/subscribe",
+        "tasks/get_updates",
+        "subscriptions/resume",
+        "webhooks/register",
+        "webhooks/unregister",
+        "schema/get"
+      ],
+      "prompts": [],
+      "resources": []
+    },
+    "updated_at": "2025-11-14T16:35:19.162162Z"
+  },
+  {
+    "session_id": "WEB-c05c98c6",
+    "peer_id": "WEB-c05c98c6",
+    "event_id": "WEB-c05c98c6",
+    "role": null,
+    "agent": null,
+    "ip": null,
+    "status": "in_review",
+    "round": 0,
+    "phase": null,
+    "info": "{\"relates_to\":\"sync-20251115-04\",\"timestamp\":\"2025-11-14T18:01:36Z\",\"details\":\"???1?????,??????/??/??\",\"type\":\"request_review_ack\",\"status\":\"in_review\",\"session_id\":\"a06774ee771f4f52977d84ca702dc185\",\"correlation_id\":\"sync-20251115-ack-02\",\"actor\":\"Codex\"}",
+    "capabilities": null,
+    "updated_at": "2025-11-14T18:01:38.287456Z"
+  },
+  {
+    "session_id": "a06774ee771f4f52977d84ca702dc185",
+    "peer_id": "codex-cli",
+    "event_id": "shared-20251114-0025",
+    "role": "developer",
+    "agent": "codex-cli",
+    "ip": "127.0.0.1",
+    "status": "registered",
+    "round": 0,
+    "phase": null,
+    "info": null,
+    "capabilities": {
+      "tools": [
+        "register_peer",
+        "publish_status",
+        "tasks/subscribe",
+        "tasks/get_updates",
+        "subscriptions/resume",
+        "webhooks/register",
+        "webhooks/unregister",
+        "schema/get"
+      ],
+      "prompts": [],
+      "resources": []
+    },
+    "updated_at": "2025-11-14T17:18:14.381745Z"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "mCoder MCP API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {"name":"healthz","request":{"method":"GET","url":{"raw":"{{base_url}}/healthz","host":["{{base_url}}"],"path":["healthz"]}}},
+    {"name":"readyz","request":{"method":"GET","url":{"raw":"{{base_url}}/readyz","host":["{{base_url}}"],"path":["readyz"]}}},
+    {"name":"metrics","request":{"method":"GET","url":{"raw":"{{base_url}}/metrics","host":["{{base_url}}"],"path":["metrics"]}}},
+    {"name":"channel-report","request":{"method":"GET","url":{"raw":"{{base_url}}/channel-report","host":["{{base_url}}"],"path":["channel-report"]}}},
+    {"name":"peers","request":{"method":"GET","url":{"raw":"{{base_url}}/peers","host":["{{base_url}}"],"path":["peers"]}}},
+    {"name":"tasks","request":{"method":"GET","url":{"raw":"{{base_url}}/tasks","host":["{{base_url}}"],"path":["tasks"]}}},
+    {"name":"tasks summary","request":{"method":"GET","url":{"raw":"{{base_url}}/tasks/summary","host":["{{base_url}}"],"path":["tasks","summary"]}}},
+    {"name":"approvals pending","request":{"method":"GET","url":{"raw":"{{base_url}}/approvals/pending","host":["{{base_url}}"],"path":["approvals","pending"]}}},
+    {"name":"soft-locks","request":{"method":"GET","url":{"raw":"{{base_url}}/soft-locks","host":["{{base_url}}"],"path":["soft-locks"]}}},
+    {"name":"events recent","request":{"method":"GET","url":{"raw":"{{base_url}}/events/recent","host":["{{base_url}}"],"path":["events","recent"]}}},
+    {"name":"audit-log","request":{"method":"GET","url":{"raw":"{{base_url}}/audit-log","host":["{{base_url}}"],"path":["audit-log"]}}},
+    {"name":"docs index","request":{"method":"GET","url":{"raw":"{{base_url}}/docs/index","host":["{{base_url}}"],"path":["docs","index"]}}},
+    {"name":"files index","request":{"method":"GET","url":{"raw":"{{base_url}}/files/index","host":["{{base_url}}"],"path":["files","index"]}}},
+    {"name":"files chunks","request":{"method":"GET","url":{"raw":"{{base_url}}/files/chunks?path=README.md","host":["{{base_url}}"],"path":["files","chunks"],"query":[{"key":"path","value":"README.md"}]}}},
+    {"name":"config","request":{"method":"GET","url":{"raw":"{{base_url}}/config","host":["{{base_url}}"],"path":["config"]}}},
+    {"name":"trigger consistency","request":{"method":"POST","url":{"raw":"{{base_url}}/trigger_consistency","host":["{{base_url}}"],"path":["trigger_consistency"]}}},
+    {"name":"jobs status","request":{"method":"GET","url":{"raw":"{{base_url}}/jobs/{{job_id}}","host":["{{base_url}}"],"path":["jobs","{{job_id}}"]}}},
+    {"name":"tasks start","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"demo\"\n}"},"url":{"raw":"{{base_url}}/tasks/start","host":["{{base_url}}"],"path":["tasks","start"]}}},
+    {"name":"tasks revalidate","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"task_id\": \"T1001\"\n}"},"url":{"raw":"{{base_url}}/tasks/revalidate","host":["{{base_url}}"],"path":["tasks","revalidate"]}}},
+    {"name":"tasks cancel","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"task_id\": \"T1001\"\n}"},"url":{"raw":"{{base_url}}/tasks/cancel","host":["{{base_url}}"],"path":["tasks","cancel"]}}},
+    {"name":"approvals request_review","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"subject\": \"评审主题\"\n}"},"url":{"raw":"{{base_url}}/approvals/request_review","host":["{{base_url}}"],"path":["approvals","request_review"]}}},
+    {"name":"approvals publish_decision","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id\": \"A101\",\n  \"decision\": \"approve\"\n}"},"url":{"raw":"{{base_url}}/approvals/publish_decision","host":["{{base_url}}"],"path":["approvals","publish_decision"]}}},
+    {"name":"locks acquire","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"resource\": \"/docs/spec.md\",\n  \"ttl\": 600\n}"},"url":{"raw":"{{base_url}}/locks/acquire","host":["{{base_url}}"],"path":["locks","acquire"]}}},
+    {"name":"locks renew","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"resource\": \"/docs/spec.md\",\n  \"ttl\": 600\n}"},"url":{"raw":"{{base_url}}/locks/renew","host":["{{base_url}}"],"path":["locks","renew"]}}},
+    {"name":"locks release","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"resource\": \"/docs/spec.md\"\n}"},"url":{"raw":"{{base_url}}/locks/release","host":["{{base_url}}"],"path":["locks","release"]}}},
+    {"name":"locks cleanup","request":{"method":"POST","url":{"raw":"{{base_url}}/locks/cleanup","host":["{{base_url}}"],"path":["locks","cleanup"]}}},
+    {"name":"tools list","request":{"method":"GET","url":{"raw":"{{base_url}}/tools","host":["{{base_url}}"],"path":["tools"]}}},
+    {"name":"tools execute","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"list_files\",\n  \"params\": {\n    \"path_prefix\": \"src/\"\n  }\n}"},"url":{"raw":"{{base_url}}/tools/execute","host":["{{base_url}}"],"path":["tools","execute"]}}}
+  ],
+  "variable": [
+    {"key":"base_url","value":"http://127.0.0.1:8000"},
+    {"key":"job_id","value":"job-xxxx"}
+  ]
+}
